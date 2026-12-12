@@ -1,0 +1,3 @@
+# Images left out by hand in scripts/preprocess_images.py, one "class/file name" per line.
+# Reason for each: the object of the class is not visible.
+beer_bottle/VID_20261106_214820_frame0014.jpg

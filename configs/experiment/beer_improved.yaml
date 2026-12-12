@@ -1,0 +1,14 @@
+# @package _global_
+
+# python src/train.py experiment=beer_improved
+
+defaults:
+  - beer_baseline
+
+tags: ["beer", "resnet50", "improved"]
+
+data:
+  augmentation: improved
+
+model:
+  label_smoothing: 0.1 # ref: Szegedy et al. 2016

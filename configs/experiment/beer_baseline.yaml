@@ -1,0 +1,32 @@
+# @package _global_
+
+# python src/train.py experiment=beer_baseline
+
+defaults:
+  - override /data: beer
+  - override /model: resnet50
+  - override /callbacks: default
+  - override /trainer: gpu
+
+tags: ["beer", "resnet50", "baseline"]
+
+seed: 12345
+
+trainer:
+  max_epochs: 30
+  precision: 32 # was 16 mixed the GPU gave NaN
+
+data:
+  augmentation: baseline
+
+model:
+  label_smoothing: 0.0
+
+callbacks:
+  model_checkpoint:
+    monitor: "val/f1_macro"
+    mode: "max"
+  early_stopping:
+    monitor: "val/f1_macro"
+    mode: "max"
+    patience: 7

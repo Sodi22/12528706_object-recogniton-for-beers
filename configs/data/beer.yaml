@@ -1,0 +1,7 @@
+_target_: src.data.beer_datamodule.BeerDataModule
+data_dir: ${paths.data_dir}/processed
+splits_csv: ${paths.data_dir}/splits.csv
+augmentation: baseline # baseline or improved
+batch_size: 32
+num_workers: 4
+pin_memory: True
